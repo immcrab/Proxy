@@ -143,8 +143,9 @@ button:disabled {
   max-width: 230px;
   height: 34px;
   padding: 0 8px 0 10px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.045);
   border-bottom: 0;
+  background: rgba(255, 255, 255, 0.025);
   border-radius: 10px 10px 0 0;
   color: var(--muted);
   user-select: none;

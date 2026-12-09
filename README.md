@@ -2,6 +2,8 @@
 
 A browser on GitHub Pages, with a Cloudflare Worker as its network tunnel.
 
+Live at **[jd.owenis.me](https://jd.owenis.me/)**.
+
 - **Front end** — static shell with tabs, address bar, history, bookmarks, panics and a new-tab page. Hosted on GitHub Pages at `jd.owenis.me`.
 - **Engine** — [Scramjet](https://github.com/MercuryWorkshop/scramjet) 2.1 rewrites pages inside a service worker.
 - **Backend** — `worker/` is a [Bare v3](https://github.com/tomphttp/specifications) tunnel on Cloudflare Workers. It handles HTTP and WebSocket traffic and streams bodies without buffering.
@@ -66,7 +68,7 @@ Vite proxies `/bare` to the local Worker, so the shell works on one origin. Serv
 
 ## What works, and what does not
 
-Scramjet supports YouTube, ChatGPT, Google, Reddit, Instagram, Discord and others. Regular YouTube video is not DRM-protected and can play; **Netflix, Disney+ and paid Spotify will not**, because Widevine checks the origin.
+Scramjet supports YouTube, ChatGPT, Google, Reddit, Instagram, Discord and others. Regular YouTube video is not DRM-protected and can play, but YouTube and Google may show bot checks on datacenter IPs. **Netflix, Disney+ and paid Spotify will not** work, because Widevine checks the origin.
 
 Known limits:
 
