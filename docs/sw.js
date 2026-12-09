@@ -1,3 +1,4 @@
+// v2: the engine bundle now stores repeated Set-Cookie headers.
 importScripts("/controller/controller.sw.js");
 
 self.addEventListener("fetch", (event) => {

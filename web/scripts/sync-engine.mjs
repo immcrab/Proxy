@@ -56,4 +56,21 @@ if (!bundle.includes(parseCookiesMarker)) {
 }
 await writeFile(scramjetPath, bundle.replace(parseCookiesMarker, parseCookiesPatched));
 
+// Scramjet-utils only attaches link handlers to anchors added after install.
+// Anchors in the first HTML, including target="_blank" links, were missed and
+// opened the real site outside the proxy. Attach to the first anchors too.
+const utilsPath = path.join(root, "public", "utils", "scramjet-utils.js");
+const linkMarker = "s=e=>{let t=()=>{this.onNewTab(e.href)};";
+const linkPatched =
+  "s=e=>{if(e.__sjLinkHandler)return;e.__sjLinkHandler=1;let t=()=>{this.onNewTab(e.href)};";
+const loadMarker =
+  'window.addEventListener("load",()=>{window.document.querySelectorAll("*").forEach(e=>e)})';
+const loadPatched =
+  'window.addEventListener("load",()=>{window.document.querySelectorAll("a").forEach(s)})';
+const utils = await readFile(utilsPath, "utf8");
+if (!utils.includes(linkMarker) || !utils.includes(loadMarker)) {
+  throw new Error("Could not patch Scramjet link handling: marker not found.");
+}
+await writeFile(utilsPath, utils.replace(linkMarker, linkPatched).replace(loadMarker, loadPatched));
+
 console.log("Engine files synced.");

@@ -86,7 +86,7 @@ Scramjet supports YouTube, ChatGPT, Google, Reddit, Instagram, Discord and other
 Known limits:
 
 - Sites with aggressive bot detection (Cloudflare Turnstile, reCAPTCHA) may refuse a proxied login. That is the site's decision, not a bug here.
-- Khan Academy answers the Worker's shared egress address with a Fastly client challenge on every HTML page. The challenge script also rejects that address, so the real site cannot load. Wikipedia works, and Google Classroom loads; Classroom needs a Google sign-in.
+- Khan Academy answers the Worker's shared egress address with a Fastly client challenge on every HTML page. The challenge script also rejects that address, so the real site cannot load. Wikipedia works. Google Classroom's landing page loads and its Google sign-in step works; classes and assignments need a real Google account.
 - WebSockets work through the Worker, but a Worker invocation has a wall-clock budget. Very long-lived sockets can be cut off.
 - Cloudflare's free plan is 100,000 requests per day. A media-heavy page can use dozens of requests.
 - The Worker sees target traffic in plaintext, because it terminates TLS. Do not send secrets through a proxy you do not operate.
