@@ -14,7 +14,7 @@
       ${t?'<p class="modal-note"></p>':""}
       <label class="field">
         <span>Proxy backend</span>
-        <input id="set-backend" type="url" placeholder="https://jax-proxy.your-name.workers.dev/bare/" spellcheck="false" />
+        <input id="set-backend" type="url" placeholder="https://jd.imcrabfr.workers.dev/bare/" spellcheck="false" />
         <small>The Cloudflare Worker address. Each page loads through it.</small>
       </label>
       <div class="field-row">

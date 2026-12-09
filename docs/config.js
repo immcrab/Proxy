@@ -1,5 +1,5 @@
 // Runtime config. Edit this file after deploying the Worker; no rebuild needed.
-// backendUrl: the Worker origin plus /bare/ (for example https://jax-proxy.example.workers.dev/bare/).
+// backendUrl: the Worker origin plus /bare/ (for example https://jd.imcrabfr.workers.dev/bare/).
 // Leave it empty on localhost: the dev server proxies /bare/ to wrangler.
 window.JAX_CONFIG = {
   backendUrl: "https://jd.imcrabfr.workers.dev/bare/",

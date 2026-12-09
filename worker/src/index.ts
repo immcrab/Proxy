@@ -22,7 +22,7 @@ export default {
       return json(
         {
           ok: true,
-          service: "jax-proxy",
+          service: "jd",
           version: "1.0.0",
           bare: "/bare/",
           now: new Date().toISOString(),

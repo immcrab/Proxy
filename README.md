@@ -44,7 +44,7 @@ npx wrangler login
 npx wrangler deploy   # optional: deploy from the CLI
 ```
 
-`worker/wrangler.toml` uses the name `jd`.
+`worker/wrangler.toml` uses the name `jd`. The CLI deploys `src/index.ts` directly; `worker/worker.js` is the same code bundled for the dashboard.
 
 ### 2. Front end
 
