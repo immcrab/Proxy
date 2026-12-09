@@ -11,7 +11,7 @@ Live at **[jd.owenis.me](https://jd.owenis.me/)**.
 ```
 browser  ──  jd.owenis.me (GitHub Pages)
    │            service worker + Scramjet
-   └──  fetch / WebSocket  ──  jax-proxy.<account>.workers.dev/bare/
+   └──  fetch / WebSocket  ──  jd.imcrabfr.workers.dev/bare/
                                     │
                                     └──  target site
 ```
@@ -20,27 +20,38 @@ browser  ──  jd.owenis.me (GitHub Pages)
 
 ### 1. Worker
 
-```sh
-cd worker
-npm install
-npx wrangler login
-npx wrangler deploy
-```
+The ready-to-deploy build is **`worker/worker.js`**. It is one file with no imports.
 
-Wrangler prints the Worker URL, for example `https://jax-proxy.example.workers.dev`.
+1. In the Cloudflare dashboard, open **Workers & Pages** and create a Worker named **`jd`**.
+2. Replace the starter code with `worker/worker.js` and select **Deploy**.
+3. Make sure the account's `workers.dev` subdomain is **`imcrabfr`**.
+
+The Worker is then at `https://jd.imcrabfr.workers.dev`, and the proxy endpoint is `https://jd.imcrabfr.workers.dev/bare/`.
 
 Check it:
 
 ```sh
-curl https://jax-proxy.example.workers.dev/health
+curl https://jd.imcrabfr.workers.dev/health
 ```
+
+To build the single file again after a source change:
+
+```sh
+cd worker
+npm install
+npm run bundle        # writes worker/worker.js
+npx wrangler login
+npx wrangler deploy   # optional: deploy from the CLI
+```
+
+`worker/wrangler.toml` uses the name `jd`.
 
 ### 2. Front end
 
 Set the Worker URL in `web/public/config.js`:
 
 ```js
-backendUrl: "https://jax-proxy.example.workers.dev/bare/",
+backendUrl: "https://jd.imcrabfr.workers.dev/bare/",
 ```
 
 Then build and publish:
@@ -81,6 +92,7 @@ Known limits:
 ## Layout
 
 ```
+worker/worker.js      single-file Worker for the Cloudflare dashboard
 worker/src/index.ts   router and health
 worker/src/bare.ts    Bare v3 HTTP + WebSocket tunnel, CORS, SSRF guards
 web/src/main.ts       tabs, omnibox, start page, settings, panels

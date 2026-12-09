@@ -8,3 +8,5 @@ web/public/scram/
 web/public/controller/
 web/public/utils/
 web/public/baremod/
+worker/dist/
+worker/wrangler.test.toml
