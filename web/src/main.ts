@@ -396,6 +396,7 @@ class App {
         if (tab.id === this.activeId) this.chrome.classList.remove("is-loading");
         const title = this.readTitle(tab);
         if (title) this.handleTitle(tab, title);
+        this.bindFrameLinks(tab);
       });
     }
     return tab.frame;
@@ -479,6 +480,30 @@ class App {
     } catch {
       return "";
     }
+  }
+
+  // The engine's link plugin only sees anchors added after it starts, so links
+  // in the first HTML (often target="_blank") opened the real site directly.
+  // Catch those clicks at the frame document and open them in a proxied tab.
+  private bindFrameLinks(tab: Tab): void {
+    let doc: (Document & { __jaxLinks?: boolean }) | null = null;
+    try {
+      doc = tab.iframe.contentDocument as (Document & { __jaxLinks?: boolean }) | null;
+    } catch {
+      return;
+    }
+    if (!doc || doc.__jaxLinks) return;
+    doc.__jaxLinks = true;
+    doc.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      const target = event.target as Element | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.hasAttribute("download")) return;
+      const href = anchor.href;
+      if (!/^https?:/i.test(href)) return;
+      event.preventDefault();
+      this.openLink(href);
+    });
   }
 
   private pollTitle(): void {
