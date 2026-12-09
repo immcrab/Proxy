@@ -1,6 +1,6 @@
 // Copies the browser runtime the proxy engine needs into public/.
 // GitHub Pages can only serve static files, so these ship with the site.
-import { cp, mkdir, access } from "node:fs/promises";
+import { cp, mkdir, access, readFile, writeFile } from "node:fs/promises";
 import { constants } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -41,5 +41,19 @@ for (const job of jobs) {
     await cp(path.join(source, file), path.join(target, file));
   }
 }
+
+// Bare v3 sends repeated Set-Cookie headers as an array in x-bare-headers.
+// Scramjet 2.1.0 only parses a string, so every response cookie was dropped.
+// That breaks Google sign-in (__Host-GAPS) and Fastly challenges (_fs_ch_st).
+// Patch the bundled cookie parser to walk an array of cookie strings.
+const scramjetPath = path.join(root, "public", "scram", "scramjet.js");
+const parseCookiesMarker = "let s=function(e){return n(e)?[e].map(";
+const parseCookiesPatched =
+  "let s=function(e){return Array.isArray(e)?e.flatMap(function(x){return s(x)}):n(e)?[e].map(";
+const bundle = await readFile(scramjetPath, "utf8");
+if (!bundle.includes(parseCookiesMarker)) {
+  throw new Error("Could not patch Scramjet cookie parsing: marker not found.");
+}
+await writeFile(scramjetPath, bundle.replace(parseCookiesMarker, parseCookiesPatched));
 
 console.log("Engine files synced.");
