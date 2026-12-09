@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#06070c" />
+    <title>Jax</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M38 14v24a10 10 0 0 1-20 0' fill='none' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script src="/config.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="chrome" id="chrome">
+        <div class="titlebar">
+          <div class="brand" aria-label="Jax">
+            <span class="brand-mark">J</span>
+            <span class="brand-word">JAX</span>
+          </div>
+          <div class="tab-strip" id="tabs" role="tablist" aria-label="Tabs"></div>
+          <button class="new-tab" id="new-tab" type="button" title="New tab (Ctrl+T)" aria-label="New tab">
+            <span data-icon="plus"></span>
+          </button>
+        </div>
+        <div class="toolbar">
+          <div class="nav-group">
+            <button class="icon-btn" id="back" type="button" data-icon="back" title="Back (Alt+Left)" aria-label="Back"></button>
+            <button class="icon-btn" id="forward" type="button" data-icon="forward" title="Forward (Alt+Right)" aria-label="Forward"></button>
+            <button class="icon-btn" id="reload" type="button" data-icon="reload" title="Reload" aria-label="Reload"></button>
+            <button class="icon-btn" id="home" type="button" data-icon="home" title="Home" aria-label="Home"></button>
+          </div>
+          <div class="omnibox" id="omnibox-wrap">
+            <span class="omnibox-shield" id="site-shield" data-icon="shield" aria-hidden="true"></span>
+            <input
+              id="omnibox"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Search or enter an address"
+              aria-label="Address and search bar"
+            />
+            <span class="omnibox-kbd">↵</span>
+          </div>
+          <div class="actions">
+            <button class="icon-btn" id="bookmark" type="button" data-icon="star" title="Bookmark" aria-label="Bookmark" aria-pressed="false"></button>
+            <button class="icon-btn" id="panic" type="button" data-icon="shield" title="Panic (Ctrl+Shift+X)" aria-label="Panic"></button>
+            <button class="icon-btn" id="menu" type="button" data-icon="menu" title="Menu" aria-label="Menu"></button>
+          </div>
+        </div>
+        <div class="loadbar" aria-hidden="true"></div>
+      </header>
+
+      <main class="viewport">
+        <div class="frames" id="frames"></div>
+
+        <section class="start" id="start">
+          <div class="aurora" aria-hidden="true">
+            <i class="orb o1"></i>
+            <i class="orb o2"></i>
+            <i class="orb o3"></i>
+          </div>
+          <div class="start-inner">
+            <div class="hero">
+              <div class="clock" id="clock">--:--</div>
+              <div class="date" id="date"></div>
+              <h1 class="greeting" id="greeting">Welcome back</h1>
+            </div>
+
+            <form class="search" id="search-form" autocomplete="off">
+              <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+              <input
+                id="start-search"
+                type="text"
+                placeholder="Search or type a URL"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Search or enter an address"
+              />
+              <kbd>Enter</kbd>
+            </form>
+
+            <div class="shortcuts" id="shortcuts"></div>
+
+            <div class="recent-block" id="recent-block" hidden>
+              <div class="section-label">Recent</div>
+              <div class="chips" id="recent"></div>
+            </div>
+
+            <div class="status">
+              <span class="dot pending" id="status-dot"></span>
+              <span id="status-text">Connecting…</span>
+              <button class="text-btn" id="status-action" type="button">Settings</button>
+            </div>
+          </div>
+          <footer class="start-foot">
+            <span>Jax · Scramjet over a Cloudflare edge tunnel</span>
+            <span class="sep">·</span>
+            <span>Paid video (DRM) and some bot-protected logins will not work</span>
+          </footer>
+        </section>
+      </main>
+
+      <div class="backdrop" id="backdrop" hidden></div>
+      <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Browser data" hidden></aside>
+      <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Settings" hidden></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

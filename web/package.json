@@ -1,0 +1,26 @@
+{
+  "name": "jax-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jax browser shell: Scramjet over Bare, static on GitHub Pages.",
+  "scripts": {
+    "sync": "node scripts/sync-engine.mjs",
+    "predev": "npm run sync",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "prebuild": "npm run sync",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-transport": "1.0.0",
+    "@mercuryworkshop/scramjet": "2.1.0",
+    "@mercuryworkshop/scramjet-controller": "0.1.0",
+    "@mercuryworkshop/scramjet-utils": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}

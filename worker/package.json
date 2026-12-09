@@ -1,0 +1,16 @@
+{
+  "name": "jax-proxy-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bare v3 tunnel for the Jax browser, on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.50.0"
+  }
+}
